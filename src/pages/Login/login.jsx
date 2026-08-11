@@ -2,16 +2,19 @@ import React, { useState } from "react";
 import { Form, Button } from "react-bootstrap";
 import "./login.css";
 import logo from "../../assets/logo.png";
+import { useNavigate, Link } from "react-router-dom";
 
-export default function LoginPage() {
+export default function Login() {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [lembrar, setLembrar] = useState(false);
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
     // Aqui entra a chamada de login (API, auth, etc.)
     console.log({ email, senha, lembrar });
+    navigate("/dashboard");
   };
 
   return (
@@ -55,9 +58,10 @@ export default function LoginPage() {
               onChange={(e) => setLembrar(e.target.checked)}
               className="login-card__checkbox"
             />
-            <a href="#esqueci" className="login-card__link">
+            {/* era <a href="#esqueci">, não navegava de verdade */}
+            <Link to="/esqueci-senha" className="login-card__link">
               Esqueceu sua senha?
-            </a>
+            </Link>
           </div>
 
           <Button type="submit" className="login-card__submit w-100">
@@ -66,7 +70,7 @@ export default function LoginPage() {
 
           <p className="login-card__signup">
             Ainda não tem uma conta?{" "}
-            <a href="#cadastro">Cadastre-se e comece agora!</a>
+            <Link to="/Cadastro">Cadastre-se e comece agora!</Link>
           </p>
         </Form>
       </div>

@@ -1,0 +1,135 @@
+.esy-scanner-card {
+  margin-top: 32px;
+  background: linear-gradient(
+    160deg,
+    var(--esy-navy-ink) 0%,
+    var(--esy-navy-mid) 62%,
+    #1c2a63 100%
+  );
+  border-radius: 20px;
+  padding: 36px 32px 30px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -18px rgba(14, 22, 56, 0.45);
+}
+
+.esy-scanner-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.05) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+  opacity: 0.5;
+}
+
+.esy-scanner-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 28px;
+  align-items: center;
+}
+
+.esy-scanner-copy h1 {
+  font-family: "Inter", sans-serif;
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  letter-spacing: -0.2px;
+}
+
+.esy-scanner-copy p {
+  color: #c3c9e6;
+  font-size: 14px;
+  margin: 0 0 22px;
+  max-width: 380px;
+  line-height: 1.55;
+}
+
+.esy-scanner-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.esy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 12px 18px;
+  border-radius: 11px;
+  border: none;
+  cursor: pointer;
+  transition: 0.18s ease;
+  line-height: normal;
+}
+
+.esy-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.esy-btn-primary {
+  background: var(--esy-amber);
+  color: #1a1200;
+}
+
+.esy-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -6px rgba(243, 165, 39, 0.55);
+}
+
+.esy-btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.esy-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+
+@keyframes esy-scan {
+  0%,
+  100% {
+    top: 22px;
+    opacity: 0.9;
+  }
+  50% {
+    top: 148px;
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 820px) {
+  .esy-scanner-card {
+    padding: 26px 20px;
+  }
+  .esy-scanner-grid {
+    grid-template-columns: 1fr;
+  }
+  .esy-scan-box {
+    margin: 6px auto 0;
+  }
+  .esy-scanner-copy p {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esy-scan-line {
+    animation: none;
+    top: 85px;
+  }
+}
